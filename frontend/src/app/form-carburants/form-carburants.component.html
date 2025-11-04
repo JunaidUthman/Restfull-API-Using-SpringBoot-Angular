@@ -1,0 +1,33 @@
+<div class="form-container">
+  <h2>{{ carburant ? 'Edit Carburant' : 'Create New Carburant' }}</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="nom">Name:</label>
+      <input
+        type="text"
+        id="nom"
+        [(ngModel)]="formCarburant.nom"
+        name="nom"
+        required
+        class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description:</label>
+      <textarea
+        id="description"
+        [(ngModel)]="formCarburant.description"
+        name="description"
+        rows="4"
+        required
+        class="form-control">
+      </textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ carburant ? 'Update' : 'Create' }}</button>
+      <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+    </div>
+  </form>
+</div>

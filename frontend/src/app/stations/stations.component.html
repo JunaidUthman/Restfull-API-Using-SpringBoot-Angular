@@ -1,0 +1,78 @@
+<h1>Stations Management</h1>
+
+<button (click)="openCreateForm()" class="btn btn-primary mb-3">New Station</button>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Address</th>
+      <th>City</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let station of stations">
+      <td>{{ station.id }}</td>
+      <td>{{ station.nom }}</td>
+      <td>{{ station.adress }}</td>
+      <td>{{ station.ville }}</td>
+      <td>
+        <button (click)="openEditForm(station)" class="btn btn-warning btn-sm me-2">Update</button>
+        <button (click)="openAchatForm(station)" class="btn btn-success btn-sm me-2">Effectuer Achat</button>
+        <button (click)="viewAchats(station)" class="btn btn-info btn-sm me-2">View Achats</button>
+        <button (click)="deleteStation(station.id!)" class="btn btn-danger btn-sm">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Station Form Popup -->
+<div *ngIf="showForm" class="modal-overlay" (click)="closeForm()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <app-form-station
+      [station]="editingStation"
+      (stationSaved)="onStationSaved()"
+      (cancel)="closeForm()">
+    </app-form-station>
+  </div>
+</div>
+
+<!-- Achat Form Popup -->
+<div *ngIf="showAchatForm" class="modal-overlay" (click)="closeAchatForm()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <app-form-achat
+      [station]="selectedStation"
+      [carburants]="carburants"
+      (achatSaved)="onAchatSaved()"
+      (cancel)="closeAchatForm()">
+    </app-form-achat>
+  </div>
+</div>
+
+<!-- Achats Table Popup -->
+<div *ngIf="showAchatsTable" class="modal-overlay" (click)="closeAchatsTable()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h3>Achats for Station</h3>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Prix</th>
+          <th>Carburant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let achat of achats">
+          <td>{{ achat.id }}</td>
+          <td>{{ achat.date | date:'short' }}</td>
+          <td>{{ achat.prix }}</td>
+          <td>{{ achat.carburant?.nom }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <button (click)="closeAchatsTable()" class="btn btn-secondary">Close</button>
+  </div>
+</div>

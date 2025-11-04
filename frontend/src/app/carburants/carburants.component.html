@@ -1,0 +1,36 @@
+<h1>Carburants Management</h1>
+
+<button (click)="openCreateForm()" class="btn btn-primary mb-3">New Carburant</button>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let carburant of carburants">
+      <td>{{ carburant.id }}</td>
+      <td>{{ carburant.nom }}</td>
+      <td>{{ carburant.description }}</td>
+      <td>
+        <button (click)="openEditForm(carburant)" class="btn btn-warning btn-sm me-2">Update</button>
+        <button (click)="deleteCarburant(carburant.id!)" class="btn btn-danger btn-sm">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Form Popup -->
+<div *ngIf="showForm" class="modal-overlay" (click)="closeForm()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <app-form-carburants
+      [carburant]="editingCarburant"
+      (carburantSaved)="onCarburantSaved()"
+      (cancel)="closeForm()">
+    </app-form-carburants>
+  </div>
+</div>
